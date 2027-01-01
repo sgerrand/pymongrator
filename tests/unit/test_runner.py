@@ -142,8 +142,8 @@ def _transactional_runner(tmp_path: Path) -> tuple[SyncRunner, MagicMock, MagicM
     that will be bound inside ``with client.start_session() as session:``.
     """
     runner, db, store = _sync_runner(tmp_path)
-    runner._client.admin.command.return_value = {"setName": "rs0"}  # ty: ignore[unresolved-attribute]
-    mock_session = runner._client.start_session.return_value.__enter__.return_value  # ty: ignore[unresolved-attribute]
+    runner._client.admin.command.return_value = {"setName": "rs0"}  # ty: ignore[missing-attribute]
+    mock_session = runner._client.start_session.return_value.__enter__.return_value  # ty: ignore[missing-attribute]
     return runner, db, store, mock_session
 
 
@@ -676,8 +676,8 @@ def test_sync_up_acquires_and_releases_lock(tmp_path: Path) -> None:
     with patch("mongrator.runner.loader.load", return_value=[_migration("001_a")]):
         runner.up()
 
-    runner._lock.__enter__.assert_called_once()  # ty: ignore[unresolved-attribute]
-    runner._lock.__exit__.assert_called_once()  # ty: ignore[unresolved-attribute]
+    runner._lock.__enter__.assert_called_once()  # ty: ignore[missing-attribute]
+    runner._lock.__exit__.assert_called_once()  # ty: ignore[missing-attribute]
 
 
 def test_sync_down_acquires_and_releases_lock(tmp_path: Path) -> None:
@@ -687,13 +687,13 @@ def test_sync_down_acquires_and_releases_lock(tmp_path: Path) -> None:
     with patch("mongrator.runner.loader.load", return_value=[_migration("001_a", has_down=True)]):
         runner.down()
 
-    runner._lock.__enter__.assert_called_once()  # ty: ignore[unresolved-attribute]
-    runner._lock.__exit__.assert_called_once()  # ty: ignore[unresolved-attribute]
+    runner._lock.__enter__.assert_called_once()  # ty: ignore[missing-attribute]
+    runner._lock.__exit__.assert_called_once()  # ty: ignore[missing-attribute]
 
 
 def test_sync_up_propagates_lock_error(tmp_path: Path) -> None:
     runner, db, store = _sync_runner(tmp_path)
-    runner._lock.__enter__.side_effect = MigrationLockError()  # ty: ignore[unresolved-attribute]
+    runner._lock.__enter__.side_effect = MigrationLockError()  # ty: ignore[missing-attribute]
 
     with pytest.raises(MigrationLockError):
         runner.up()
@@ -703,7 +703,7 @@ def test_sync_up_propagates_lock_error(tmp_path: Path) -> None:
 
 def test_sync_down_propagates_lock_error(tmp_path: Path) -> None:
     runner, db, store = _sync_runner(tmp_path)
-    runner._lock.__enter__.side_effect = MigrationLockError()  # ty: ignore[unresolved-attribute]
+    runner._lock.__enter__.side_effect = MigrationLockError()  # ty: ignore[missing-attribute]
 
     with pytest.raises(MigrationLockError):
         runner.down()
@@ -724,8 +724,8 @@ async def test_async_up_acquires_and_releases_lock(tmp_path: Path) -> None:
     with patch("mongrator.runner.loader.load", return_value=[_migration("001_a")]):
         await runner.up()
 
-    runner._lock.__aenter__.assert_called_once()  # ty: ignore[unresolved-attribute]
-    runner._lock.__aexit__.assert_called_once()  # ty: ignore[unresolved-attribute]
+    runner._lock.__aenter__.assert_called_once()  # ty: ignore[missing-attribute]
+    runner._lock.__aexit__.assert_called_once()  # ty: ignore[missing-attribute]
 
 
 @pytest.mark.asyncio
@@ -736,14 +736,14 @@ async def test_async_down_acquires_and_releases_lock(tmp_path: Path) -> None:
     with patch("mongrator.runner.loader.load", return_value=[_migration("001_a", has_down=True)]):
         await runner.down()
 
-    runner._lock.__aenter__.assert_called_once()  # ty: ignore[unresolved-attribute]
-    runner._lock.__aexit__.assert_called_once()  # ty: ignore[unresolved-attribute]
+    runner._lock.__aenter__.assert_called_once()  # ty: ignore[missing-attribute]
+    runner._lock.__aexit__.assert_called_once()  # ty: ignore[missing-attribute]
 
 
 @pytest.mark.asyncio
 async def test_async_up_propagates_lock_error(tmp_path: Path) -> None:
     runner, db, store = _async_runner(tmp_path)
-    runner._lock.__aenter__.side_effect = MigrationLockError()  # ty: ignore[unresolved-attribute]
+    runner._lock.__aenter__.side_effect = MigrationLockError()  # ty: ignore[missing-attribute]
 
     with pytest.raises(MigrationLockError):
         await runner.up()
@@ -754,7 +754,7 @@ async def test_async_up_propagates_lock_error(tmp_path: Path) -> None:
 @pytest.mark.asyncio
 async def test_async_down_propagates_lock_error(tmp_path: Path) -> None:
     runner, db, store = _async_runner(tmp_path)
-    runner._lock.__aenter__.side_effect = MigrationLockError()  # ty: ignore[unresolved-attribute]
+    runner._lock.__aenter__.side_effect = MigrationLockError()  # ty: ignore[missing-attribute]
 
     with pytest.raises(MigrationLockError):
         await runner.down()
