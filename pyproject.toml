@@ -50,7 +50,7 @@ dev = [
   "pytest-cov>=6",
   "ruff>=0.9",
   "testcontainers[mongodb]>=4",
-  "ty>=0.0.20",
+  "ty>=1.5",
 ]
 docs = [
   "mkdocstrings[python]",
