@@ -28,13 +28,13 @@ runner = CliRunner()
 # ---------------------------------------------------------------------------
 
 
-def test_default_config() -> None:
+def test_default_config(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """Init with default config path creates mongrator.toml and migrations/."""
-    with runner.isolated_filesystem() as td:
-        result = runner.invoke(cli, ["init"], catch_exceptions=False)
-        assert result.exit_code == 0
-        assert (Path(td) / "mongrator.toml").exists()
-        assert (Path(td) / "migrations").is_dir()
+    monkeypatch.chdir(tmp_path)
+    result = runner.invoke(cli, ["init"], catch_exceptions=False)
+    assert result.exit_code == 0
+    assert (tmp_path / "mongrator.toml").exists()
+    assert (tmp_path / "migrations").is_dir()
 
 
 def test_custom_config(tmp_path: Path) -> None:
@@ -56,9 +56,9 @@ def test_missing_command_exits_with_usage_error() -> None:
 # ---------------------------------------------------------------------------
 
 
-def test_init_command() -> None:
-    with runner.isolated_filesystem():
-        result = runner.invoke(cli, ["init"])
+def test_init_command(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
+    result = runner.invoke(cli, ["init"])
     assert result.exit_code == 0
 
 
