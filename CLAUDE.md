@@ -31,7 +31,7 @@ uvx ruff format --check
 uvx ty check
 
 # Validate GitHub Actions workflows before committing
-actionlint
+arbitre
 zizmor .github/workflows/
 
 # Build the package
